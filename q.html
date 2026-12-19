@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أوقاف القريشي الخيرية | AlQuraishi Charity</title>
+  <meta name="description" content="الموقع الرسمي لأوقاف القريشي الخيرية - عطاء راسخ كالوقف وأثر يمتد عبر الأجيال" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: {
+              DEFAULT: '#10374A',
+              dark: '#0A2533',
+              light: '#194E68'
+            },
+            tealwaqf: {
+              DEFAULT: '#18A09E',
+              dark: '#127D7B',
+              light: '#24BCB9'
+            },
+            gold: {
+              DEFAULT: '#C8A252',
+              light: '#DEC07C'
+            },
+            cream: '#F5F0DF',
+            softmint: '#EBF6F6'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #F8FAFB;
+      color: #10374A;
+      overflow-x: hidden;
+    }
+
+    /* Architectural subtle grid pattern */
+    .hero-pattern {
+      background-color: #10374A;
+      background-image:
+        linear-gradient(rgba(24, 160, 158, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 160, 158, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(24, 160, 158, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(200, 162, 82, 0.14), transparent 40%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+    }
+
+    /* Logo image styling */
+    .brand-logo-img {
+      height: 48px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .brand-logo-lg {
+      height: 112px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
+    /* SPA page transition */
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active nav link */
+    .nav-link.active {
+      color: #18A09E;
+      background-color: rgba(24, 160, 158, 0.1);
+      font-weight: 700;
+    }
+
+    /* Progress bar animation */
+    .progress-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #10374A;
+      color: #ffffff;
+      border: 1px solid #18A09E;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(10, 37, 51, 0.3);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.35s ease;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print styling for Gift Card */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #gift-card-preview,
+      #gift-card-preview * {
+        visibility: visible;
+      }
+      #gift-card-preview {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 680px;
+        height: fit-content;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-tealwaqf selection:text-white">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-petrol-dark text-white/85 text-xs py-2 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-tealwaqf animate-pulse"></span>
+          <span>مؤسسة وقفية مرخصة ومعتمدة</span>
+        </span>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <span class="hidden sm:inline text-gold-light">AlQuraishi Charity</span>
+      </div>
+      <div class="text-white/70 text-[11px] font-semibold">
+        عطاءٌ راسخٌ وأثرٌ مستدام
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+          <div class="bg-petrol p-1.5 rounded-xl shadow-sm group-hover:scale-105 transition">
+            <img src="لوجو.png" alt="شعار أوقاف القريشي الخيرية" class="brand-logo-img h-10 w-auto rounded-lg" onerror="this.onerror=null; this.src=FALLBACK_LOGO;" />
+          </div>
+          <div>
+            <div class="text-lg font-extrabold text-petrol leading-tight">أوقاف القريشي الخيرية</div>
+            <div class="text-[11px] font-semibold tracking-wide text-tealwaqf">AlQuraishi Charity</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="navigateTo('home')" data-page="home" class="nav-link active px-4 py-2 rounded-xl text-sm font-semibold text-petrol hover:text-tealwaqf hover:bg-softmint transition">الرئيسية</button>
+          <button onclick="navigateTo('about')" data-page="about" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-petrol hover:text-tealwaqf hover:bg-softmint transition">عن الأوقاف</button>
+          <button onclick="navigateTo('projects')" data-page="projects" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-petrol hover:text-tealwaqf hover:bg-softmint transition">المشاريع الوقفية</button>
+          <button onclick="navigateTo('gift')" data-page="gift" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-petrol hover:text-tealwaqf hover:bg-softmint transition">إهداء وقفي</button>
+          <button onclick="navigateTo('accounts')" data-page="accounts" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-petrol hover:text-tealwaqf hover:bg-softmint transition">الحسابات البنكية</button>
+          <button onclick="navigateTo('contact')" data-page="contact" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-petrol hover:text-tealwaqf hover:bg-softmint transition">تواصل معنا</button>
+        </nav>
+
+        <!-- CTA + Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('projects')" class="hidden sm:inline-flex items-center gap-2 bg-tealwaqf hover:bg-tealwaqf-dark text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-tealwaqf/20 transition">
+            <span>ساهم في وقف</span>
+            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-petrol hover:bg-softmint transition" aria-label="القائمة">
+            <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu();" data-page="home" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-petrol hover:bg-softmint transition">الرئيسية</button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" data-page="about" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-petrol hover:bg-softmint transition">عن الأوقاف</button>
+      <button onclick="navigateTo('projects'); toggleMobileMenu();" data-page="projects" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-petrol hover:bg-softmint transition">المشاريع الوقفية</button>
+      <button onclick="navigateTo('gift'); toggleMobileMenu();" data-page="gift" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-petrol hover:bg-softmint transition">إهداء وقفي</button>
+      <button onclick="navigateTo('accounts'); toggleMobileMenu();" data-page="accounts" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-petrol hover:bg-softmint transition">الحسابات البنكية</button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu();" data-page="contact" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-petrol hover:bg-softmint transition">تواصل معنا</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero -->
+      <div class="hero-pattern text-white py-20 lg:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="lg:col-span-7 text-right">
+              <div class="inline-flex items-center gap-2 bg-white/10 border border-tealwaqf/40 text-tealwaqf-light px-4 py-1.5 rounded-full text-xs font-bold mb-8">
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span>مؤسسة أوقاف القريشي الخيرية — AlQuraishi Charity</span>
+              </div>
+
+              <!-- Separated lines so Arabic diacritics never overlap -->
+              <h1 class="flex flex-col gap-5 text-4xl sm:text-5xl lg:text-6xl font-black mb-8">
+                <span class="text-white leading-[1.6] block">عطاءٌ راسخٌ كالوقف..</span>
+                <span class="text-tealwaqf-light leading-[1.6] block">وأثرٌ يمتد عبر الأجيال</span>
+              </h1>
+
+              <p class="text-white/85 text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
+                في <strong class="text-white">أوقاف القريشي الخيرية</strong>، نرسخ مفهوم الاستدامة في العمل الخيري من خلال مشاريع وقفية نوعية تخدم كتاب الله، وتعزز التعليم، وتكفل الأسر المستفيدة وفق أعلى معايير الحوكمة والشفافية.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <button onclick="navigateTo('projects')" class="bg-tealwaqf hover:bg-tealwaqf-dark text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-tealwaqf/25 transition">
+                  تصفح المشاريع الوقفية
+                </button>
+                <button onclick="navigateTo('gift')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-8 py-3.5 rounded-2xl transition">
+                  أصدر بطاقة إهداء
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Brand Card -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="bg-petrol-dark/70 backdrop-blur-md border border-tealwaqf/30 rounded-3xl p-8 sm:p-10 text-center shadow-2xl max-w-sm w-full">
+                <div class="bg-petrol rounded-2xl p-5 inline-flex items-center justify-center mb-6 border border-white/10 shadow-inner">
+                  <img src="لوجو.png" alt="شعار أوقاف القريشي الخيرية" class="brand-logo-lg" onerror="this.onerror=null; this.src=FALLBACK_LOGO;" />
+                </div>
+                <h2 class="text-2xl font-extrabold text-white mb-2">أوقاف القريشي الخيرية</h2>
+                <p class="text-tealwaqf-light text-sm font-medium tracking-wider mb-6">AlQuraishi Charity Endowment</p>
+                <div class="grid grid-cols-2 gap-3 text-right">
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <div class="text-gold font-extrabold text-lg">100%</div>
+                    <div class="text-white/70 text-xs">شفافية مالية</div>
+                  </div>
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                    <div class="text-tealwaqf-light font-extrabold text-lg">+18</div>
+                    <div class="text-white/70 text-xs">وقف قائم</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Stats -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+            <div class="text-3xl font-black text-petrol mb-1">+450</div>
+            <div class="text-sm font-semibold text-slate-500">أسرة مستفيدة</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+            <div class="text-3xl font-black text-tealwaqf mb-1">18</div>
+            <div class="text-sm font-semibold text-slate-500">مشروعاً وقفياً</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+            <div class="text-3xl font-black text-gold mb-1">+1,200</div>
+            <div class="text-sm font-semibold text-slate-500">طالب علم وحافظ</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 text-center">
+            <div class="text-3xl font-black text-petrol mb-1">24/7</div>
+            <div class="text-sm font-semibold text-slate-500">إصدار إهداء فوري</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Projects -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-tealwaqf font-bold text-sm block mb-2">أبرز الفرص الوقفية</span>
+            <h2 class="text-3xl font-black text-petrol">مشاريعنا المميزة</h2>
+          </div>
+          <button onclick="navigateTo('projects')" class="text-tealwaqf hover:text-petrol font-bold text-sm inline-flex items-center gap-1 transition">
+            عرض جميع المشاريع ←
+          </button>
+        </div>
+
+        <div id="featured-projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Zakat Calculator Section -->
+      <section class="bg-softmint py-16 border-y border-tealwaqf/15">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-tealwaqf/20">
+            <div class="text-center mb-8">
+              <span class="inline-block bg-cream text-petrol text-xs font-bold px-4 py-1.5 rounded-full mb-3">خدمة إرشادية سريعة</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-petrol mb-2">حاسبة الزكاة السريعة</h2>
+              <p class="text-slate-500 text-sm">أدخل إجمالي المبلغ الذي حال عليه الحول لحساب قيمة الزكاة الواجبة (2.5%)</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <div class="sm:col-span-2">
+                <label class="block text-sm font-bold text-petrol mb-2">إجمالي المبلغ (ريال سعودي)</label>
+                <input id="zakat-input" type="number" min="0" placeholder="مثال: 100000" oninput="calculateZakat()" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:border-tealwaqf focus:ring-2 focus:ring-tealwaqf/20 outline-none text-lg font-bold text-petrol" />
+              </div>
+              <div class="bg-petrol text-white rounded-2xl p-4 text-center">
+                <div class="text-xs text-white/70 mb-1">مقدار الزكاة (2.5%)</div>
+                <div id="zakat-result" class="text-2xl font-black text-gold-light">0 ريال</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE 2: ABOUT ==================== -->
+    <section id="page-about" class="page-section py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-tealwaqf font-bold text-sm block mb-2">من نحن</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-petrol mb-4">عن أوقاف القريشي الخيرية</h1>
+          <p class="text-slate-600 leading-relaxed">
+            كيان وقفي يسعى إلى تعظيم الأثر الاجتماعي وتوجيه الريع الوقفي نحو البرامج المستدامة التي تخدم المجتمع، وتحفظ الكرامة، وتسهم في نشر العلم والخير في ربوع الوطن.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div class="bg-white rounded-3xl p-8 border border-slate-200/70 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-softmint text-tealwaqf flex items-center justify-center font-black text-xl mb-5">01</div>
+            <h3 class="text-xl font-extrabold text-petrol mb-3">رؤيتنا</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              أن نكون نموذجاً رائداً في إدارة وتنمية الأوقاف الخيرية وفق معايير مؤسسية حديثة تضمن ديمومة العطاء وتوسيع دائرة النفع.
+            </p>
+          </div>
+          <div class="bg-white rounded-3xl p-8 border border-slate-200/70 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-cream text-gold flex items-center justify-center font-black text-xl mb-5">02</div>
+            <h3 class="text-xl font-extrabold text-petrol mb-3">رسالتنا</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              استثمار الأوقاف وتوجيه ريعها بكفاءة وشفافية عالية لدعم المشاريع القرآنية والتعليمية والاجتماعية ذات الأثر المستمر.
+            </p>
+          </div>
+          <div class="bg-white rounded-3xl p-8 border border-slate-200/70 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-petrol text-white flex items-center justify-center font-black text-xl mb-5">03</div>
+            <h3 class="text-xl font-extrabold text-petrol mb-3">قيمنا</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              الأمانة، الشفافية، الاستدامة، الإتقان، وتعزيز التكافل الاجتماعي بروح مؤسسية مسؤولة.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-petrol text-white rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black mb-4">الحوكمة والشفافية المالية</h2>
+            <p class="text-white/80 leading-relaxed mb-6">
+              تلتزم أوقاف القريشي الخيرية بمراجعة حساباتها بشكل دوري وإصدار تقارير الأثر التي توضح أوجه الصرف ونسب الإنجاز في كل مشروع وقفي، ليطمئن الواقف والمحسن إلى وصول عطائه في مصرفه الصحيح.
+            </p>
+            <button onclick="navigateTo('accounts')" class="bg-tealwaqf hover:bg-tealwaqf-dark text-white font-bold px-6 py-3 rounded-xl transition">
+              الاطلاع على الحسابات البنكية
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white/10 rounded-2xl p-5 border border-white/10">
+              <div class="text-gold-light font-black text-2xl mb-1">مصارف محددة</div>
+              <div class="text-white/75 text-xs">حسب شروط الواقفين</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-5 border border-white/10">
+              <div class="text-tealwaqf-light font-black text-2xl mb-1">رقابة دورية</div>
+              <div class="text-white/75 text-xs">لجان إشراف ومراجعة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: PROJECTS ==================== -->
+    <section id="page-projects" class="page-section py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="text-tealwaqf font-bold text-sm block mb-2">استثمر للآخرة</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-petrol mb-4">المشاريع الوقفية</h1>
+          <p class="text-slate-600">اختر المشروع الوقفي الذي ترغب في المساهمة فيه، أو ابحث بالاسم أو التصنيف.</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div class="relative w-full md:w-80">
+            <input id="project-search" type="text" placeholder="ابحث عن مشروع وقفي..." oninput="filterProjects()" class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 focus:border-tealwaqf focus:ring-2 focus:ring-tealwaqf/20 outline-none text-sm" />
+            <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap gap-2 justify-center">
+            <button onclick="setCategory('all')" data-cat="all" class="cat-btn bg-petrol text-white px-4 py-2 rounded-xl text-xs font-bold transition">الكل</button>
+            <button onclick="setCategory('قرآني')" data-cat="قرآني" class="cat-btn bg-slate-100 text-petrol hover:bg-softmint px-4 py-2 rounded-xl text-xs font-bold transition">قرآني</button>
+            <button onclick="setCategory('سقيا')" data-cat="سقيا" class="cat-btn bg-slate-100 text-petrol hover:bg-softmint px-4 py-2 rounded-xl text-xs font-bold transition">سقيا الماء</button>
+            <button onclick="setCategory('اجتماعي')" data-cat="اجتماعي" class="cat-btn bg-slate-100 text-petrol hover:bg-softmint px-4 py-2 rounded-xl text-xs font-bold transition">اجتماعي</button>
+            <button onclick="setCategory('مساجد')" data-cat="مساجد" class="cat-btn bg-slate-100 text-petrol hover:bg-softmint px-4 py-2 rounded-xl text-xs font-bold transition">مساجد</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: GIFT CARD ==================== -->
+    <section id="page-gift" class="page-section py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-tealwaqf font-bold text-sm block mb-2">إهداء من القلب بأجرٍ مستمر</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-petrol mb-4">إصدار بطاقة إهداء وقفي</h1>
+          <p class="text-slate-600">صمّم بطاقة إهداء باسم من تحب في لحظات، واطبعها أو شاركها مباشرة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+            <div>
+              <label class="block text-sm font-bold text-petrol mb-2">اسم المُهدى إليه</label>
+              <input id="gift-to" type="text" value="والدي العزيز حفظه الله" oninput="updateGiftPreview()" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-petrol mb-2">اسم المُهدي</label>
+              <input id="gift-from" type="text" value="محبكم" oninput="updateGiftPreview()" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-petrol mb-2">المشروع الوقفي</label>
+              <select id="gift-project" onchange="updateGiftPreview()" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm font-semibold bg-white">
+                <option value="وقف تعليم القرآن الكريم">وقف تعليم القرآن الكريم</option>
+                <option value="وقف سقيا الماء المستدام">وقف سقيا الماء المستدام</option>
+                <option value="وقف كفالة الأسر المتعففة">وقف كفالة الأسر المتعففة</option>
+                <option value="وقف عمارة المساجد وصيانتها">وقف عمارة المساجد وصيانتها</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-petrol mb-2">مبلغ المساهمة (اختياري)</label>
+              <input id="gift-amount" type="text" value="300 ريال" oninput="updateGiftPreview()" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm font-semibold" />
+            </div>
+            <button onclick="window.print()" class="w-full bg-petrol hover:bg-petrol-dark text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              طباعة / حفظ البطاقة كـ PDF
+            </button>
+          </div>
+
+          <!-- Live Preview Card -->
+          <div class="lg:col-span-7">
+            <div id="gift-card-preview" class="hero-pattern rounded-3xl p-8 sm:p-12 text-center text-white shadow-2xl border-2 border-gold/50 relative overflow-hidden">
+              <div class="flex justify-center mb-6">
+                <div class="bg-petrol-dark/80 p-3 rounded-2xl border border-white/15">
+                  <img src="لوجو.png" alt="شعار أوقاف القريشي الخيرية" class="brand-logo-img h-16" onerror="this.onerror=null; this.src=FALLBACK_LOGO;" />
+                </div>
+              </div>
+              <div class="text-gold-light text-sm font-bold tracking-widest mb-3">شهادة إهداء وقفي</div>
+              <h2 class="text-2xl sm:text-3xl font-black mb-6">أوقاف القريشي الخيرية</h2>
+
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6 max-w-lg mx-auto mb-6 space-y-3">
+                <p class="text-white/80 text-sm">يسرنا إبلاغكم بأنه قد تم المساهمة في</p>
+                <div id="preview-project" class="text-xl font-black text-tealwaqf-light">وقف تعليم القرآن الكريم</div>
+                <p class="text-white/80 text-sm pt-2">إهداءً إلى الغالي / الغالية</p>
+                <div id="preview-to" class="text-2xl font-extrabold text-gold-light">والدي العزيز حفظه الله</div>
+                <div class="pt-2 text-sm text-white/90">
+                  بمبلغ قدره: <span id="preview-amount" class="font-bold text-white">300 ريال</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-white/75 max-w-lg mx-auto pt-4 border-t border-white/15">
+                <div>مُقدَّم من: <strong id="preview-from" class="text-white">محبكم</strong></div>
+                <div>التاريخ: <strong id="preview-date" class="text-white"></strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: BANK ACCOUNTS ==================== -->
+    <section id="page-accounts" class="page-section py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-tealwaqf font-bold text-sm block mb-2">التبرع المباشر والآمن</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-petrol mb-4">الحسابات البنكية الرسمية</h1>
+          <p class="text-slate-600">يمكنك المساهمة مباشرة عبر التحويل البنكي لحسابات أوقاف القريشي الخيرية المعتمدة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rajhi Card -->
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="text-xs font-bold text-tealwaqf mb-1">حساب الوقف العام</div>
+                <h3 class="text-2xl font-black text-petrol">مصرف الراجحي (أعمال)</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-softmint text-petrol flex items-center justify-center font-black">R</div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-500 mb-1">رقم الحساب</div>
+                  <div class="font-mono font-bold text-petrol text-sm sm:text-base" dir="ltr">000 0000 0000 0000</div>
+                </div>
+                <button onclick="copyText('000000000000000', 'تم نسخ رقم الحساب بنجاح')" class="bg-petrol hover:bg-tealwaqf text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">نسخ</button>
+              </div>
+
+              <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-500 mb-1">رقم الآيبان (IBAN)</div>
+                  <div class="font-mono font-bold text-petrol text-xs sm:text-sm" dir="ltr">SA00 8000 0000 0000 0000 0000</div>
+                </div>
+                <button onclick="copyText('SA0080000000000000000000', 'تم نسخ رقم الآيبان بنجاح')" class="bg-tealwaqf hover:bg-tealwaqf-dark text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">نسخ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SNB Card -->
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <div class="text-xs font-bold text-gold mb-1">حساب المشاريع القرآنية والسقيا</div>
+                <h3 class="text-2xl font-black text-petrol">البنك الأهلي السعودي</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-cream text-petrol flex items-center justify-center font-black">S</div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-500 mb-1">رقم الحساب</div>
+                  <div class="font-mono font-bold text-petrol text-sm sm:text-base" dir="ltr">000 0000 0000 000</div>
+                </div>
+                <button onclick="copyText('00000000000000', 'تم نسخ رقم الحساب بنجاح')" class="bg-petrol hover:bg-tealwaqf text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">نسخ</button>
+              </div>
+
+              <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-500 mb-1">رقم الآيبان (IBAN)</div>
+                  <div class="font-mono font-bold text-petrol text-xs sm:text-sm" dir="ltr">SA00 1000 0000 0000 0000 0000</div>
+                </div>
+                <button onclick="copyText('SA0010000000000000000000', 'تم نسخ رقم الآيبان بنجاح')" class="bg-tealwaqf hover:bg-tealwaqf-dark text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">نسخ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: CONTACT ==================== -->
+    <section id="page-contact" class="page-section py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-tealwaqf font-bold text-sm block mb-2">نسعد بخدمتكم</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-petrol mb-4">تواصل معنا</h1>
+          <p class="text-slate-600">للاستفسارات عن المشاريع الوقفية، أو لتأكيد التحويلات، أو لطلب إصدار سندات وإهداءات خاصة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5 space-y-4">
+            <div class="bg-petrol text-white rounded-3xl p-6">
+              <div class="text-tealwaqf-light text-xs font-bold mb-1">واتساب الأوقاف</div>
+              <div class="text-xl font-black mb-2" dir="ltr">+966 50 000 0000</div>
+              <p class="text-white/75 text-xs">نرد على رسائلكم خلال أوقات العمل الرسمية من الأحد إلى الخميس.</p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-slate-200">
+              <div class="text-tealwaqf text-xs font-bold mb-1">البريد الإلكتروني</div>
+              <div class="text-base font-bold text-petrol" dir="ltr">info@alquraishicharity.org</div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 border border-slate-200">
+              <div class="text-tealwaqf text-xs font-bold mb-1">الموقع</div>
+              <div class="text-base font-bold text-petrol">المملكة العربية السعودية</div>
+            </div>
+          </div>
+
+          <form onsubmit="submitContactForm(event)" class="md:col-span-7 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold text-petrol mb-2">الاسم الكامل</label>
+                <input type="text" required placeholder="أدخل اسمك" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-petrol mb-2">رقم الجوال</label>
+                <input type="tel" required placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-petrol mb-2">الرسالة أو الاستفسار</label>
+              <textarea rows="4" required placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-tealwaqf outline-none text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-tealwaqf hover:bg-tealwaqf-dark text-white font-bold py-3.5 rounded-xl transition">
+              إرسال الرسالة
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-petrol-dark text-white mt-16 border-t border-tealwaqf/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="bg-petrol p-2 rounded-xl border border-white/10">
+            <img src="لوجو.png" alt="شعار أوقاف القريشي الخيرية" class="brand-logo-img h-12" onerror="this.onerror=null; this.src=FALLBACK_LOGO;" />
+          </div>
+          <div>
+            <div class="font-extrabold text-lg">أوقاف القريشي الخيرية</div>
+            <div class="text-xs text-tealwaqf-light">AlQuraishi Charity Endowment</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-5 text-sm text-white/80">
+          <button onclick="navigateTo('home')" class="hover:text-tealwaqf-light transition">الرئيسية</button>
+          <button onclick="navigateTo('about')" class="hover:text-tealwaqf-light transition">عن الأوقاف</button>
+          <button onclick="navigateTo('projects')" class="hover:text-tealwaqf-light transition">المشاريع</button>
+          <button onclick="navigateTo('gift')" class="hover:text-tealwaqf-light transition">الإهداء الوقفي</button>
+          <button onclick="navigateTo('accounts')" class="hover:text-tealwaqf-light transition">الحسابات</button>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/60">
+        © 2026 جميع الحقوق محفوظة لـ أوقاف القريشي الخيرية (AlQuraishi Charity).
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="w-2 h-2 rounded-full bg-tealwaqf"></span>
+    <span id="toast-message">تم بنجاح</span>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Safe fallback SVG logo if لوجو.png is not found
+    const FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+        <rect width="120" height="120" rx="16" fill="#10374A"/>
+        <rect x="14" y="14" width="92" height="92" fill="none" stroke="#18A09E" stroke-width="6"/>
+        <rect x="30" y="30" width="60" height="60" fill="none" stroke="#18A09E" stroke-width="5"/>
+        <rect x="46" y="46" width="28" height="28" fill="#C8A252"/>
+      </svg>
+    `);
+
+    // Projects Data
+    const PROJECTS = [
+      {
+        id: 1,
+        title: 'وقف تعليم القرآن الكريم',
+        category: 'قرآني',
+        description: 'دعم حلقات تحفيظ القرآن الكريم وكفالة المعلمين وتوفير المصاحف والمنصات التعليمية.',
+        goal: 500000,
+        raised: 385000,
+        featured: true
+      },
+      {
+        id: 2,
+        title: 'وقف سقيا الماء المستدام',
+        category: 'سقيا',
+        description: 'حفر الآبار وتجهيز برادات المياه في المساجد والميادين العامة والأماكن الأشد احتياجاً.',
+        goal: 300000,
+        raised: 246000,
+        featured: true
+      },
+      {
+        id: 3,
+        title: 'وقف كفالة الأسر المتعففة',
+        category: 'اجتماعي',
+        description: 'توفير السلال الغذائية والدعم الشهري المستدام للأسر المحتاجة والأيتام والأرامل.',
+        goal: 400000,
+        raised: 290000,
+        featured: true
+      },
+      {
+        id: 4,
+        title: 'وقف عمارة المساجد وصيانتها',
+        category: 'مساجد',
+        description: 'ترميم وتجهيز وصيانة بيوت الله وتوفير الفرش والتكييف وأنظمة الصوت.',
+        goal: 600000,
+        raised: 410000,
+        featured: false
+      },
+      {
+        id: 5,
+        title: 'وقف كسوة الشتاء والصيف',
+        category: 'اجتماعي',
+        description: 'توفير الكسوة الموسمية والأغطية للأسر المستفيدة والمحتاجين على مدار العام.',
+        goal: 150000,
+        raised: 118000,
+        featured: false
+      },
+      {
+        id: 6,
+        title: 'وقف طباعة المصاحف وتوزيعها',
+        category: 'قرآني',
+        description: 'طباعة نسخ فاخرة من المصحف الشريف وتوزيعها في المساجد والحلقات داخل وخارج المنطقة.',
+        goal: 200000,
+        raised: 162000,
+        featured: false
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    // Navigate between SPA pages
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Build Project Card HTML
+    function createProjectCard(project) {
+      const percent = Math.min(100, Math.round((project.raised / project.goal) * 100));
+      return `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-softmint text-tealwaqf text-xs font-bold px-3 py-1 rounded-full">${project.category}</span>
+              <span class="text-xs font-bold text-petrol">${percent}% مكتمل</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-petrol mb-2">${project.title}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">${project.description}</p>
+          </div>
+
+          <div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-3">
+              <div class="progress-fill h-full bg-gradient-to-l from-tealwaqf to-petrol rounded-full" style="width: ${percent}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-5">
+              <span>تم جمع: <strong class="text-petrol">${project.raised.toLocaleString('ar-SA')} ر.س</strong></span>
+              <span>الهدف: <strong class="text-petrol">${project.goal.toLocaleString('ar-SA')} ر.س</strong></span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="navigateTo('accounts')" class="bg-tealwaqf hover:bg-tealwaqf-dark text-white text-xs font-bold py-2.5 rounded-xl transition">
+                ساهم الآن
+              </button>
+              <button onclick="giftThisProject('${project.title}')" class="bg-slate-100 hover:bg-cream text-petrol text-xs font-bold py-2.5 rounded-xl transition">
+                إهداء هذا الوقف
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render featured projects on Home page
+    function renderFeaturedHome() {
+      const container = document.getElementById('featured-projects-grid');
+      if (!container) return;
+      const featured = PROJECTS.filter(p => p.featured);
+      container.innerHTML = featured.map(createProjectCard).join('');
+    }
+
+    // Set project category filter
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn bg-petrol text-white px-4 py-2 rounded-xl text-xs font-bold transition';
+        } else {
+          btn.className = 'cat-btn bg-slate-100 text-petrol hover:bg-softmint px-4 py-2 rounded-xl text-xs font-bold transition';
+        }
+      });
+      filterProjects();
+    }
+
+    // Filter projects by search & category
+    function filterProjects() {
+      const grid = document.getElementById('projects-grid');
+      const searchInput = document.getElementById('project-search');
+      if (!grid) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const filtered = PROJECTS.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchesText = p.title.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 font-semibold">لا توجد مشاريع مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(createProjectCard).join('');
+    }
+
+    // Shortcut from project card to Gift Card page
+    function giftThisProject(title) {
+      const select = document.getElementById('gift-project');
+      if (select) {
+        const exists = Array.from(select.options).some(opt => opt.value === title);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = title;
+          opt.textContent = title;
+          select.appendChild(opt);
+        }
+        select.value = title;
+        updateGiftPreview();
+      }
+      navigateTo('gift');
+    }
+
+    // Live update gift card preview
+    function updateGiftPreview() {
+      document.getElementById('preview-to').textContent = document.getElementById('gift-to').value || '.........';
+      document.getElementById('preview-from').textContent = document.getElementById('gift-from').value || 'فاعل خير';
+      document.getElementById('preview-project').textContent = document.getElementById('gift-project').value;
+      document.getElementById('preview-amount').textContent = document.getElementById('gift-amount').value || '—';
+    }
+
+    // Zakat Calculator
+    function calculateZakat() {
+      const amount = parseFloat(document.getElementById('zakat-input').value) || 0;
+      const zakat = amount > 0 ? amount * 0.025 : 0;
+      document.getElementById('zakat-result').textContent =
+        zakat.toLocaleString('ar-SA', { maximumFractionDigits: 2 }) + ' ريال';
+    }
+
+    // Copy to clipboard helper
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+      } else {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast(successMsg);
+      }
+    }
+
+    // Contact form submit
+    function submitContactForm(event) {
+      event.preventDefault();
+      event.target.reset();
+      showToast('تم إرسال رسالتك بنجاح، سنتواصل معك قريباً');
+    }
+
+    // Toast notification
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    // Init on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateEl = document.getElementById('preview-date');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('ar-SA');
+      }
+      renderFeaturedHome();
+      filterProjects();
+    });
+  </script>
+</body>
+</html>
